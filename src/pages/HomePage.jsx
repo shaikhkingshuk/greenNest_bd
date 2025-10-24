@@ -1,5 +1,6 @@
 import React from "react";
 import Header from "../components/Header";
+import { Outlet } from "react-router";
 
 const HomePage = () => {
   return (
@@ -7,6 +8,7 @@ const HomePage = () => {
       <header>
         <Header></Header>
       </header>
+      <Outlet></Outlet>
     </div>
   );
 };

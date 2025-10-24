@@ -1,6 +1,39 @@
 import React from "react";
+import { toast } from "react-toastify";
+import { auth } from "../firebase/firebase.config";
+import { createUserWithEmailAndPassword } from "firebase/auth";
 
 const Register = () => {
+  const handleRegister = (e) => {
+    e.preventDefault();
+    const email = e.target.email.value;
+    const password = e.target.password.value;
+    // console.log(email, password);
+
+    const emailRegEx = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegEx.test(email)) {
+      toast.error("Please enter a valid email address.");
+      return;
+    }
+
+    const passRegEx =
+      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+    if (!passRegEx.test(password)) {
+      toast.error(
+        "Password must be at least 8 characters long and include an uppercase letter, a lowercase letter, a number, and a special character."
+      );
+      return;
+    }
+    createUserWithEmailAndPassword(auth, email, password)
+      .then((result) => {
+        console.log(result);
+        toast.success("Successfully signed-in...");
+      })
+      .catch((error) => {
+        toast.success(error.message);
+        console.log(error.code, error.message);
+      });
+  };
   return (
     <div>
       {/* Login form starts */}
@@ -16,18 +49,38 @@ const Register = () => {
           </div>
           <div className="card bg-black/40 w-full max-w-sm shrink-0 shadow-2xl ">
             <div className="card-body ">
-              <fieldset className="fieldset">
-                <label className="label font-bold text-[15px]">Email</label>
-                <input type="email" className="input" placeholder="Email" />
-                <label className="label font-bold text-[15px]">Password</label>
-                <input
-                  type="password"
-                  className="input"
-                  placeholder="Password"
-                />
-                <div className="border-gray-700 border-1  my-5"></div>
-                <button className="btn btn-neutral ">Register</button>
-              </fieldset>
+              <form onSubmit={handleRegister}>
+                <fieldset className="fieldset">
+                  {/* Email */}
+
+                  <label className="label font-bold text-[15px]">Email</label>
+                  <input
+                    type="email"
+                    className="input"
+                    placeholder="Email"
+                    name="email"
+                  />
+
+                  {/* Password */}
+
+                  <label className="label font-bold text-[15px]">
+                    Password
+                  </label>
+                  <input
+                    type="password"
+                    className="input"
+                    placeholder="Password"
+                    name="password"
+                  />
+                  <div className="border border-gray-700  my-5"></div>
+                  <button
+                    type="submit"
+                    className="btn btn-neutral bg-black/50 border-none "
+                  >
+                    Sign up
+                  </button>
+                </fieldset>
+              </form>
             </div>
           </div>
         </div>

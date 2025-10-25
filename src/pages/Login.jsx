@@ -1,4 +1,8 @@
-import { signInWithEmailAndPassword } from "firebase/auth";
+import {
+  GoogleAuthProvider,
+  signInWithEmailAndPassword,
+  signInWithPopup,
+} from "firebase/auth";
 import React, { useState } from "react";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { auth } from "../firebase/firebase.config";
@@ -7,6 +11,17 @@ import { toast } from "react-toastify";
 const Login = () => {
   const [user, setUser] = useState(null);
   const [show, setShow] = useState(false);
+
+  const provider = new GoogleAuthProvider();
+  const handleGoogleSignIn = (e) => {
+    e.preventDefault();
+    signInWithPopup(auth, provider)
+      .then((res) => {
+        setUser(res);
+        toast.success("loggedin successfully");
+      })
+      .catch((error) => toast.error(error.code));
+  };
 
   const handleLogin = (e) => {
     e.preventDefault();
@@ -23,7 +38,7 @@ const Login = () => {
         console.log(error.message);
       });
   };
-  console.log(user);
+  console.log("real user", user);
   return (
     <div>
       {/* Login form starts */}
@@ -82,6 +97,9 @@ const Login = () => {
                   </button>
                 </fieldset>
               </form>
+              <button onClick={handleGoogleSignIn} className="btn btn-white">
+                Google sign-in
+              </button>
             </div>
           </div>
         </div>

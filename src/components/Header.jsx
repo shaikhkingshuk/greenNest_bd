@@ -1,8 +1,21 @@
 import React from "react";
 import { Link } from "react-router";
 import { FiAlignCenter } from "react-icons/fi";
+import { signOut } from "firebase/auth";
+import { auth } from "../firebase/firebase.config";
+import { toast } from "react-toastify";
 
 const Header = () => {
+  const handleLogout = (e) => {
+    e.preventDefault();
+    signOut(auth)
+      .then(() => {
+        toast.success("Logged out successfully...");
+      })
+      .catch((error) => {
+        toast.error(error.code, error.message);
+      });
+  };
   return (
     <div className="navbar backdrop-blur-md bg-white/30 rounded-b-2xl shadow-sm">
       <div className="navbar-start">
@@ -81,7 +94,7 @@ const Header = () => {
             className="dropdown-content menu backdrop-blur-md bg-white/30 rounded-box z-1 w-52 p-2 shadow-sm"
           >
             <Link>Name</Link>
-            <Link>Logout</Link>
+            <button onClick={handleLogout}>Logout</button>
           </ul>
         </div>
       </div>

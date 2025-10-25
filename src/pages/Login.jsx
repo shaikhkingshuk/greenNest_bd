@@ -1,9 +1,10 @@
 import {
   GoogleAuthProvider,
+  sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signInWithPopup,
 } from "firebase/auth";
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { auth } from "../firebase/firebase.config";
 import { toast } from "react-toastify";
@@ -11,6 +12,8 @@ import { toast } from "react-toastify";
 const Login = () => {
   const [user, setUser] = useState(null);
   const [show, setShow] = useState(false);
+
+  const emailRef = useRef(null);
 
   const provider = new GoogleAuthProvider();
   const handleGoogleSignIn = (e) => {
@@ -20,6 +23,14 @@ const Login = () => {
         setUser(res);
         toast.success("loggedin successfully");
       })
+      .catch((error) => toast.error(error.code));
+  };
+
+  const handleForget = (e) => {
+    e.preventDefault();
+    const email = emailRef.current.value;
+    sendPasswordResetEmail(auth, email)
+      .then(() => toast.success("Check your email to reset password"))
       .catch((error) => toast.error(error.code));
   };
 
@@ -36,14 +47,14 @@ const Login = () => {
         // console.log(res.user.emailVerified);
         toast.success("Logged in successfully...");
         setUser(res.user);
-        console.log(user);
+        // console.log(res.user);
       })
       .catch((error) => {
         toast.error(error.code, error.message);
         console.log(error.message);
       });
   };
-  // console.log("real user", user);
+  console.log(user);
   return (
     <div>
       {/* Login form starts */}
@@ -68,6 +79,7 @@ const Login = () => {
                     className="input"
                     placeholder="Email"
                     name="email"
+                    ref={emailRef}
                   />
 
                   {/* Password */}
@@ -78,13 +90,13 @@ const Login = () => {
                   <div>
                     <input
                       type={show ? "text" : "password"}
-                      className="input pr-9"
+                      className="input pr-10"
                       placeholder="Password"
                       name="password"
                     ></input>
                     <span
                       onClick={() => setShow(!show)}
-                      className="absolute right-11 bottom-33 cursor-pointer z-100"
+                      className="absolute right-12 bottom-51 cursor-pointer z-100"
                     >
                       {show ? (
                         <FaEyeSlash size={15}></FaEyeSlash>
@@ -93,7 +105,16 @@ const Login = () => {
                       )}
                     </span>
                   </div>
-                  <div className="border border-gray-700  my-5"></div>
+                  <div className="border border-gray-700  mt-5"></div>
+                  <div className="mb-5">
+                    <button
+                      type="button"
+                      onClick={handleForget}
+                      className="hover:underline cursor-pointer"
+                    >
+                      Forget Password?
+                    </button>
+                  </div>
                   <button
                     type="submit"
                     className="btn btn-neutral bg-black/50 border-none "

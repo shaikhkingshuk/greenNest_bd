@@ -1,9 +1,11 @@
-import React from "react";
+import React, { useState } from "react";
 import { toast } from "react-toastify";
 import { auth } from "../firebase/firebase.config";
 import { createUserWithEmailAndPassword } from "firebase/auth";
+import { FaEye, FaEyeSlash } from "react-icons/fa";
 
 const Register = () => {
+  const [show, setShow] = useState(false);
   const handleRegister = (e) => {
     e.preventDefault();
     const email = e.target.email.value;
@@ -48,9 +50,9 @@ const Register = () => {
             </p>
           </div>
           <div className="card bg-black/40 w-full max-w-sm shrink-0 shadow-2xl ">
-            <div className="card-body ">
+            <div className="card-body">
               <form onSubmit={handleRegister}>
-                <fieldset className="fieldset">
+                <fieldset className="fieldset ">
                   {/* Email */}
 
                   <label className="label font-bold text-[15px]">Email</label>
@@ -66,12 +68,24 @@ const Register = () => {
                   <label className="label font-bold text-[15px]">
                     Password
                   </label>
-                  <input
-                    type="password"
-                    className="input"
-                    placeholder="Password"
-                    name="password"
-                  />
+                  <div>
+                    <input
+                      type={show ? "text" : "password"}
+                      className="input pr-9"
+                      placeholder="Password"
+                      name="password"
+                    ></input>
+                    <span
+                      onClick={() => setShow(!show)}
+                      className="absolute right-11 bottom-33 cursor-pointer z-100"
+                    >
+                      {show ? (
+                        <FaEyeSlash size={15}></FaEyeSlash>
+                      ) : (
+                        <FaEye size={15}></FaEye>
+                      )}
+                    </span>
+                  </div>
                   <div className="border border-gray-700  my-5"></div>
                   <button
                     type="submit"

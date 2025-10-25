@@ -1,6 +1,29 @@
-import React from "react";
+import { signInWithEmailAndPassword } from "firebase/auth";
+import React, { useState } from "react";
+import { FaEye, FaEyeSlash } from "react-icons/fa";
+import { auth } from "../firebase/firebase.config";
+import { toast } from "react-toastify";
 
 const Login = () => {
+  const [user, setUser] = useState(null);
+  const [show, setShow] = useState(false);
+
+  const handleLogin = (e) => {
+    e.preventDefault();
+    const email = e.target.email.value;
+    const password = e.target.password.value;
+    signInWithEmailAndPassword(auth, email, password)
+      .then((user) => {
+        toast.success("Logged in successfully...");
+        setUser(user);
+        console.log(user);
+      })
+      .catch((error) => {
+        toast.error(error.code, error.message);
+        console.log(error.message);
+      });
+  };
+  console.log(user);
   return (
     <div>
       {/* Login form starts */}
@@ -14,21 +37,51 @@ const Login = () => {
             </p>
           </div>
           <div className="card bg-black/40 w-full max-w-sm shrink-0 shadow-2xl ">
-            <div className="card-body ">
-              <fieldset className="fieldset">
-                <label className="label font-bold text-[15px]">Email</label>
-                <input type="email" className="input" placeholder="Email" />
-                <label className="label font-bold text-[15px]">Password</label>
-                <input
-                  type="password"
-                  className="input"
-                  placeholder="Password"
-                />
-                <div>
-                  <a className="link link-hover">Forgot password?</a>
-                </div>
-                <button className="btn btn-neutral mt-4">Login</button>
-              </fieldset>
+            <div className="card-body">
+              <form onSubmit={handleLogin}>
+                <fieldset className="fieldset ">
+                  {/* Email */}
+
+                  <label className="label font-bold text-[15px]">Email</label>
+                  <input
+                    type="email"
+                    className="input"
+                    placeholder="Email"
+                    name="email"
+                  />
+
+                  {/* Password */}
+
+                  <label className="label font-bold text-[15px]">
+                    Password
+                  </label>
+                  <div>
+                    <input
+                      type={show ? "text" : "password"}
+                      className="input pr-9"
+                      placeholder="Password"
+                      name="password"
+                    ></input>
+                    <span
+                      onClick={() => setShow(!show)}
+                      className="absolute right-11 bottom-33 cursor-pointer z-100"
+                    >
+                      {show ? (
+                        <FaEyeSlash size={15}></FaEyeSlash>
+                      ) : (
+                        <FaEye size={15}></FaEye>
+                      )}
+                    </span>
+                  </div>
+                  <div className="border border-gray-700  my-5"></div>
+                  <button
+                    type="submit"
+                    className="btn btn-neutral bg-black/50 border-none "
+                  >
+                    Sign up
+                  </button>
+                </fieldset>
+              </form>
             </div>
           </div>
         </div>

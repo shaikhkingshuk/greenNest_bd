@@ -1,7 +1,11 @@
 import React, { useState } from "react";
 import { toast } from "react-toastify";
 import { auth } from "../firebase/firebase.config";
-import { createUserWithEmailAndPassword } from "firebase/auth";
+import {
+  createUserWithEmailAndPassword,
+  sendEmailVerification,
+  updateProfile,
+} from "firebase/auth";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 
 const Register = () => {
@@ -10,7 +14,10 @@ const Register = () => {
     e.preventDefault();
     const email = e.target.email.value;
     const password = e.target.password.value;
-    // console.log(email, password);
+    const displayName = e.target.name.value;
+    const photoURL = e.target.photo.value;
+    // console.log("ffdsf", { email, password, displayName, photoURL });
+    // return;
 
     const emailRegEx = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegEx.test(email)) {
@@ -18,16 +25,29 @@ const Register = () => {
       return;
     }
 
-    const passRegEx =
-      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
-    if (!passRegEx.test(password)) {
-      toast.error(
-        "Password must be at least 8 characters long and include an uppercase letter, a lowercase letter, a number, and a special character."
-      );
-      return;
-    }
+    // const passRegEx =
+    //   /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+    // if (!passRegEx.test(password)) {
+    //   toast.error(
+    //     "Password must be at least 8 characters long and include an uppercase letter, a lowercase letter, a number, and a special character."
+    //   );
+    //   return;
+    // }
     createUserWithEmailAndPassword(auth, email, password)
       .then((result) => {
+        updateProfile(result.user, {
+          displayName,
+          photoURL,
+        })
+          .then(() => {
+            toast.success("profile info added");
+            sendEmailVerification(result.user)
+              .then(() => toast.success("Email varification sent..."))
+              .catch((errors) => console.log(errors.code, errors.message));
+          })
+          .catch((val) => {
+            console.log(val.code, val.message);
+          });
         console.log(result);
         toast.success("Successfully signed-in...");
       })
@@ -53,6 +73,26 @@ const Register = () => {
             <div className="card-body">
               <form onSubmit={handleRegister}>
                 <fieldset className="fieldset ">
+                  {/* Name */}
+
+                  <label className="label font-bold text-[15px]">Name</label>
+                  <input
+                    type="test"
+                    className="input"
+                    placeholder="Name"
+                    name="name"
+                  />
+                  {/* Photo URL */}
+
+                  <label className="label font-bold text-[15px]">
+                    Photo URL
+                  </label>
+                  <input
+                    type="text"
+                    className="input"
+                    placeholder="Photo URL"
+                    name="photo"
+                  />
                   {/* Email */}
 
                   <label className="label font-bold text-[15px]">Email</label>

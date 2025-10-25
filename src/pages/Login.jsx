@@ -28,9 +28,14 @@ const Login = () => {
     const email = e.target.email.value;
     const password = e.target.password.value;
     signInWithEmailAndPassword(auth, email, password)
-      .then((user) => {
+      .then((res) => {
+        if (!res.user.emailVerified) {
+          toast.error("Your email is not varified for this account...");
+          return;
+        }
+        // console.log(res.user.emailVerified);
         toast.success("Logged in successfully...");
-        setUser(user);
+        setUser(res.user);
         console.log(user);
       })
       .catch((error) => {
@@ -38,7 +43,7 @@ const Login = () => {
         console.log(error.message);
       });
   };
-  console.log("real user", user);
+  // console.log("real user", user);
   return (
     <div>
       {/* Login form starts */}

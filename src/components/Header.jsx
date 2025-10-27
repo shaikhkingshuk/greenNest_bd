@@ -1,16 +1,19 @@
-import React from "react";
+import React, { useContext } from "react";
 import { Link } from "react-router";
 import { FiAlignCenter } from "react-icons/fi";
 import { signOut } from "firebase/auth";
 import { auth } from "../firebase/firebase.config";
 import { toast } from "react-toastify";
+import { AuthContext } from "../context/AuthContext";
 
 const Header = () => {
+  const { setUser } = useContext(AuthContext);
   const handleLogout = (e) => {
     e.preventDefault();
     signOut(auth)
       .then(() => {
         toast.success("Logged out successfully...");
+        setUser(null);
       })
       .catch((error) => {
         toast.error(error.code, error.message);

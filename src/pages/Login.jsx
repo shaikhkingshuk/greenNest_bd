@@ -4,13 +4,15 @@ import {
   signInWithEmailAndPassword,
   signInWithPopup,
 } from "firebase/auth";
-import React, { useRef, useState } from "react";
+import React, { useContext, useRef, useState } from "react";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { auth } from "../firebase/firebase.config";
 import { toast } from "react-toastify";
+import { AuthContext } from "../context/AuthContext";
 
 const Login = () => {
-  const [user, setUser] = useState(null);
+  // const [user, setUser] = useState(null);
+  const { user, setUser } = useContext(AuthContext);
   const [show, setShow] = useState(false);
 
   const emailRef = useRef(null);
@@ -47,7 +49,7 @@ const Login = () => {
         // console.log(res.user.emailVerified);
         toast.success("Logged in successfully...");
         setUser(res.user);
-        // console.log(res.user);
+        console.log(res.user);
       })
       .catch((error) => {
         toast.error(error.code, error.message);

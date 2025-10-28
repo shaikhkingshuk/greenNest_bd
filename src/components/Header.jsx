@@ -20,7 +20,7 @@ const Header = () => {
       });
   };
   return (
-    <div className="navbar backdrop-blur-md bg-white/30 rounded-b-2xl shadow-sm">
+    <div className="navbar backdrop-blur-md bg-white/30  shadow-sm">
       <div className="navbar-start">
         <div className="dropdown">
           <div
@@ -52,10 +52,10 @@ const Header = () => {
               <Link to="/">Home</Link>
             </li>
             <li>
-              <Link to="/">Plants</Link>
+              <Link to="/plants">Plants</Link>
             </li>
             <li>
-              <Link to="/">My Profile</Link>
+              <Link to="/profile">My Profile</Link>
             </li>
           </ul>
         </div>
@@ -69,10 +69,10 @@ const Header = () => {
             <Link to="/">Home</Link>
           </li>
           <li>
-            <Link to="/">Plants</Link>
+            <Link to="/plants">Plants</Link>
           </li>
           <li>
-            <Link to="/">My Profile</Link>
+            <Link to="/profile">My Profile</Link>
           </li>
         </ul>
       </div>

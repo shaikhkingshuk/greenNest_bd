@@ -1,0 +1,77 @@
+[
+  {
+    "plantId": 2,
+    "plantName": "Anthurium",
+    "category": "Flowering",
+    "price": 280,
+    "rating": 4.9,
+    "availableStock": 12,
+    "careLevel": "Moderate",
+    "description": "Anthuriums feature striking red heart-shaped flowers and glossy green leaves. They love bright, indirect light.",
+    "image": "https://images.unsplash.com/photo-1688481156464-4285423c8b39?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=687",
+    "providerName": "UrbanGreen Studio"
+  },
+  {
+    "plantId": 7,
+    "plantName": "Jasmine",
+    "category": "Fragrant Flowering",
+    "price": 260,
+    "rating": 4.9,
+    "availableStock": 13,
+    "careLevel": "Moderate",
+    "description": "Jasmine plants fill your home with sweet fragrance and delicate white blooms. They prefer bright, indirect sunlight.",
+    "image": "https://images.unsplash.com/photo-1684472993236-b605bb80ca0b?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1074",
+    "providerName": "UrbanGreen Studio",
+    "imageSource": "Unsplash"
+  },
+  {
+    "plantId": 12,
+    "plantName": "Lavender",
+    "category": "Fragrant Flowering",
+    "price": 200,
+    "rating": 4.9,
+    "availableStock": 17,
+    "careLevel": "Easy",
+    "description": "Lavender offers calming fragrance and beautiful purple flowers. It loves sunlight and helps reduce indoor stress.",
+    "image": "https://images.unsplash.com/photo-1601830030852-14cd65eb3d83?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=770",
+    "providerName": "UrbanGreen Studio",
+    "imageSource": "Unsplash"
+  },
+  {
+    "plantId": 10,
+    "plantName": "Chrysanthemum",
+    "category": "Air Purifier Flowering",
+    "price": 230,
+    "rating": 4.8,
+    "availableStock": 14,
+    "careLevel": "Moderate",
+    "description": "Chrysanthemums, or mums, are colorful flowers that clean indoor air and brighten up rooms with long-lasting blooms.",
+    "image": "https://images.unsplash.com/photo-1588628566587-dbd176de94b4?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=687",
+    "providerName": "UrbanGreen Studio",
+    "imageSource": "Unsplash"
+  },
+  {
+    "plantId": 3,
+    "plantName": "Orchid",
+    "category": "Flowering",
+    "price": 350,
+    "rating": 4.8,
+    "availableStock": 9,
+    "careLevel": "Moderate",
+    "description": "Elegant orchids are loved for their long-lasting, colorful blooms. They prefer filtered sunlight and high humidity.",
+    "image": "https://images.unsplash.com/photo-1748115234744-c914dcbd1cc9?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1074",
+    "providerName": "UrbanGreen Studio"
+  },
+  {
+    "plantId": 1,
+    "plantName": "Peace Lily",
+    "category": "Flowering Air Purifier",
+    "price": 220,
+    "rating": 4.7,
+    "availableStock": 15,
+    "careLevel": "Easy",
+    "description": "Peace lilies produce beautiful white blooms and help remove toxins from indoor air. They thrive in medium to low light.",
+    "image": "https://images.unsplash.com/photo-1687858001773-d58b6cec5bdf?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=687",
+    "providerName": "UrbanGreen Studio"
+  }
+]

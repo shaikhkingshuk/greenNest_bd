@@ -3,12 +3,24 @@ import HomePage from "../pages/HomePage";
 import Login from "../pages/Login";
 import Register from "../pages/Register";
 import MyProfile from "../pages/MyProfile";
+import HomeLayout from "../layouts/HomeLayout";
+import Plants from "../pages/Plants";
 
 const router = createBrowserRouter([
   {
     path: "/",
     element: <HomePage></HomePage>,
     children: [
+      {
+        index: true,
+        element: <HomeLayout></HomeLayout>,
+        loader: () => fetch("/halfData.json"),
+      },
+      {
+        path: "/plants",
+        element: <Plants></Plants>,
+        loader: () => fetch("/data.json"),
+      },
       {
         path: "/sign-in",
         element: <Login></Login>,

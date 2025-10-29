@@ -4,7 +4,10 @@ import SloganSlider from "../components/SloganSlider";
 import { Link, useLoaderData } from "react-router";
 import PlantTips from "../components/PlantTips";
 import ExpertList from "../components/ExpertList";
+import TopPlant from "../components/TopPlant";
+
 const plantData = fetch("/plantTips.json").then((res) => res.json());
+
 const HomeLayout = () => {
   const data = useLoaderData();
 
@@ -44,6 +47,12 @@ const HomeLayout = () => {
       </div>
       <div>
         <ExpertList></ExpertList>
+      </div>
+      <div className="border-t border-2 border-gray-500">
+        <h2 className="text-2xl md:text-3xl font-bold text-green-800 mb-4 text-center my-5">
+          ✨ Plant of the Week ✨
+        </h2>
+        <TopPlant data={data}></TopPlant>
       </div>
     </div>
   );

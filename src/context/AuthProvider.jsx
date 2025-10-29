@@ -22,7 +22,9 @@ const AuthProvider = ({ children }) => {
     setUser,
     loading,
   };
-  return <AuthContext value={authInfo}>{children}</AuthContext>;
+  return (
+    <AuthContext.Provider value={authInfo}>{children}</AuthContext.Provider>
+  );
 };
 
 export default AuthProvider;

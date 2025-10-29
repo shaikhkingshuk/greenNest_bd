@@ -1,5 +1,5 @@
 import React, { useContext } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { FiAlignCenter } from "react-icons/fi";
 import { signOut } from "firebase/auth";
 import { auth } from "../firebase/firebase.config";
@@ -7,20 +7,24 @@ import { toast } from "react-toastify";
 import { AuthContext } from "../context/AuthContext";
 
 const Header = () => {
-  const { setUser } = useContext(AuthContext);
+  const navigate = useNavigate();
+
+  const { user } = useContext(AuthContext);
   const handleLogout = (e) => {
     e.preventDefault();
     signOut(auth)
       .then(() => {
         toast.success("Logged out successfully...");
-        setUser(null);
+        // setUser(null);
+        navigate("/sign-in");
       })
       .catch((error) => {
         toast.error(error.code, error.message);
       });
   };
+
   return (
-    <div className="navbar backdrop-blur-md bg-white/30  shadow-sm">
+    <div className="navbar backdrop-blur-md bg-white/30  shadow-sm z-[9999]">
       <div className="navbar-start">
         <div className="dropdown">
           <div
@@ -77,29 +81,53 @@ const Header = () => {
         </ul>
       </div>
       <div className="navbar-end">
-        <div className="w-10 mr-2">
-          <img
-            className="rounded-full"
-            alt="Tailwind CSS Navbar component"
-            src="https://img.daisyui.com/images/stock/photo-1534528741775-53994a69daeb.webp"
-          />
-        </div>
-        <div className="dropdown dropdown-end">
-          <div
-            tabIndex={0}
-            role="button"
-            className="btn m-1 bg-emerald-600 border-none"
-          >
-            <FiAlignCenter />
+        {user ? (
+          <div className="flex flex-row items-center">
+            <div className="w-10 mr-2">
+              <img
+                className="rounded-full h-10 w-10"
+                alt="Tailwind CSS Navbar component"
+                src={user?.photoURL}
+              />
+            </div>
+
+            <div className="dropdown dropdown-end">
+              <div
+                tabIndex={0}
+                role="button"
+                className="btn m-1 bg-emerald-600 border-none"
+              >
+                <FiAlignCenter />
+              </div>
+              <ul
+                tabIndex="-1"
+                className="dropdown-content menu backdrop-blur-md bg-white/50 rounded-box z-999 w-52 p-2 shadow-sm"
+              >
+                <h1 className="flex justify-center font-bold">
+                  {user?.displayName}
+                </h1>
+                <button className="btn btn-active" onClick={handleLogout}>
+                  Logout
+                </button>
+              </ul>
+            </div>
           </div>
-          <ul
-            tabIndex="-1"
-            className="dropdown-content menu backdrop-blur-md bg-white/30 rounded-box z-1 w-52 p-2 shadow-sm"
-          >
-            <Link>Name</Link>
-            <button onClick={handleLogout}>Logout</button>
-          </ul>
-        </div>
+        ) : (
+          <div className="dropdown dropdown-end flex gap-2 sm:gap-3">
+            <button
+              className="btn btn-active"
+              onClick={() => navigate("/sign-in")}
+            >
+              Login
+            </button>
+            <button
+              className="btn btn-active"
+              onClick={() => navigate("/sign-up")}
+            >
+              Register
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

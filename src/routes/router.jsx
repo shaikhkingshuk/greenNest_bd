@@ -6,6 +6,7 @@ import MyProfile from "../pages/MyProfile";
 import HomeLayout from "../layouts/HomeLayout";
 import Plants from "../pages/Plants";
 import PlantDetails from "../pages/PlantDetails";
+import PrivateRoute from "../privateRoute/PrivateRoute";
 
 const router = createBrowserRouter([
   {
@@ -24,7 +25,11 @@ const router = createBrowserRouter([
       },
       {
         path: "/plantInfo/:plantId",
-        element: <PlantDetails></PlantDetails>,
+        element: (
+          <PrivateRoute>
+            <PlantDetails></PlantDetails>
+          </PrivateRoute>
+        ),
         loader: () => fetch("/data.json"),
       },
       {
@@ -37,7 +42,11 @@ const router = createBrowserRouter([
       },
       {
         path: "/profile",
-        element: <MyProfile></MyProfile>,
+        element: (
+          <PrivateRoute>
+            <MyProfile></MyProfile>
+          </PrivateRoute>
+        ),
       },
     ],
   },

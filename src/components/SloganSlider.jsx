@@ -29,14 +29,14 @@ export default function SloganSlider() {
   ];
 
   return (
-    <div className="w-full h-[60vh] md:h-[70vh] rounded-3xl overflow-hidden relative">
+    <div className="w-full h-[60vh] md:h-[70vh] rounded-3xl overflow-hidden relative z-0">
       <Swiper
         modules={[Autoplay, Pagination, EffectFade]}
         effect="fade"
         autoplay={{ delay: 4000, disableOnInteraction: false }}
         pagination={{ clickable: true }}
         loop={true}
-        className="w-full h-full"
+        className="w-full h-full z-0"
       >
         {slides.map((item, i) => (
           <SwiperSlide key={i}>

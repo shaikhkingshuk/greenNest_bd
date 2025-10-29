@@ -46,20 +46,21 @@ const MyProfile = () => {
 
   // console.log(user);
   return (
-    <div className="flex flex-row gap-30 min-h-screen justify-center items-center ">
-      <div className="card bg-black/30 w-96 shadow-sm mb-40">
+    <div className="p-4 flex flex-col md:flex-row md:gap-20 lg:gap-30 min-h-screen justify-center items-center ">
+      <div className="card bg-black/30 max-w-96 w-full shadow-sm md:mb-40">
         <figure className="px-10 pt-10">
-          <img src={user?.photoURL} alt="User" className="rounded-full h-25" />
+          <img
+            src={user?.photoURL}
+            alt="User"
+            className="rounded-full w-25 h-25"
+          />
         </figure>
         <div className="card-body items-center text-center">
-          <h2 className="h-10 card-title">{user.displayName}</h2>
-
-          <div className="card-actions">
-            <h1 className="btn btn-primary">Welcome</h1>
-          </div>
+          <h2 className="h-10 card-title">{user?.displayName}</h2>
+          <h2 className="h-10 card-title">{user?.email}</h2>
         </div>
       </div>
-      <div className="mb-40 min-w-80 ">
+      <div className="mt-10 md:mt-0 md:mb-40 max-w-85 w-full ">
         <form onSubmit={handleSubmit}>
           <div className="card bg-black/30 w-full max-w-sm shrink-0 shadow-2xl">
             <div className="card-body">
@@ -86,7 +87,7 @@ const MyProfile = () => {
                 />
 
                 <button type="submit" className="btn btn-neutral mt-4">
-                  Update
+                  Update Profile
                 </button>
               </fieldset>
             </div>

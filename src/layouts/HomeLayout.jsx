@@ -16,8 +16,8 @@ const HomeLayout = () => {
       <div>
         <SloganSlider></SloganSlider>
       </div>
-      <div className="flex justify-center w-full flex-col items-center border">
-        <div className="text-4xl font-bold text-green-800 mt-15">
+      <div className="flex justify-center w-full flex-col items-center">
+        <div className="text-3xl font-bold text-green-800 mt-15">
           Our top rated plants
         </div>
         <div className="px-5 mt-10">
@@ -32,7 +32,7 @@ const HomeLayout = () => {
           </Link>
         </div>
       </div>
-      <div className="flex justify-center w-full flex-col items-center border p-4">
+      <div className="flex justify-center w-full flex-col items-center p-4">
         <h1 className="text-3xl font-bold text-green-800 mt-10">
           Plant Care Tips
         </h1>

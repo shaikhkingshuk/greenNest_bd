@@ -4,26 +4,33 @@ import {
   signInWithEmailAndPassword,
   signInWithPopup,
 } from "firebase/auth";
-import React, { useContext, useRef, useState } from "react";
+import React, { /*useContext,*/ useRef, useState } from "react";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { auth } from "../firebase/firebase.config";
 import { toast } from "react-toastify";
 import { AuthContext } from "../context/AuthContext";
+import { useLocation, useNavigate } from "react-router";
 
 const Login = () => {
   // const [user, setUser] = useState(null);
-  const { user, setUser } = useContext(AuthContext);
+  // const { user, setUser } = useContext(AuthContext);
   const [show, setShow] = useState(false);
 
   const emailRef = useRef(null);
+  const navigate = useNavigate();
+
+  const location = useLocation();
+  console.log(location);
+  const from = location.state || "/";
 
   const provider = new GoogleAuthProvider();
   const handleGoogleSignIn = (e) => {
     e.preventDefault();
     signInWithPopup(auth, provider)
-      .then((res) => {
-        setUser(res);
+      .then(() => {
+        // setUser(res);
         toast.success("loggedin successfully");
+        navigate(from);
       })
       .catch((error) => toast.error(error.code));
   };
@@ -48,15 +55,15 @@ const Login = () => {
         }
         // console.log(res.user.emailVerified);
         toast.success("Logged in successfully...");
-        setUser(res.user);
-        console.log(res.user);
+        // setUser(res.user);
+        // console.log(res.user);
       })
       .catch((error) => {
         toast.error(error.code, error.message);
         console.log(error.message);
       });
   };
-  console.log(user);
+  // console.log(user);
   return (
     <div>
       {/* Login form starts */}

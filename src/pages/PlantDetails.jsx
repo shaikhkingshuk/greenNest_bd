@@ -9,7 +9,7 @@ const PlantDetails = () => {
   // console.log(id);
 
   const result = data.find((val) => String(val.plantId) === plantId);
-  console.log(result);
+  // console.log(result);
 
   const handleSubmit = (e) => {
     e.preventDefault();

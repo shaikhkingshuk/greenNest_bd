@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "category": "Watering",
+    "tip": "Most indoor plants prefer to be watered when the top 1-2 inches of soil is dry. Overwatering is the most common mistake."
+  },
+  {
+    "id": 2,
+    "category": "Watering",
+    "tip": "Use room temperature water and water the soil directly, avoiding wetting the leaves in most cases."
+  },
+  {
+    "id": 3,
+    "category": "Sunlight",
+    "tip": "Most indoor plants thrive in bright, indirect light. Avoid direct harsh sunlight which can scorch leaves."
+  },
+  {
+    "id": 4,
+    "category": "Sunlight",
+    "tip": "Rotate plants regularly so all sides get even sunlight exposure."
+  },
+  {
+    "id": 5,
+    "category": "Fertilizing",
+    "tip": "Use a balanced liquid fertilizer every 4-6 weeks during the growing season (spring and summer)."
+  },
+  {
+    "id": 6,
+    "category": "Fertilizing",
+    "tip": "Avoid fertilizing in winter as most plants slow down growth and don’t need extra nutrients."
+  },
+  {
+    "id": 7,
+    "category": "Watering",
+    "tip": "Ensure pots have proper drainage holes to prevent waterlogging and root rot."
+  },
+  {
+    "id": 8,
+    "category": "Sunlight",
+    "tip": "For low-light plants, place them farther from windows or use artificial grow lights if needed."
+  },
+  {
+    "id": 9,
+    "category": "Fertilizing",
+    "tip": "Follow fertilizer instructions carefully — too much fertilizer can burn plant roots."
+  }
+]

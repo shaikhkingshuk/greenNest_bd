@@ -1,16 +1,21 @@
-import React from "react";
+import React, { use } from "react";
 import HalfData from "../components/halfData";
 import SloganSlider from "../components/SloganSlider";
 import { Link, useLoaderData } from "react-router";
-
+import PlantTips from "../components/PlantTips";
+const plantData = fetch("/plantTips.json").then((res) => res.json());
 const HomeLayout = () => {
   const data = useLoaderData();
+
+  const tipsData = use(plantData);
+  console.log(tipsData);
+
   return (
     <div>
       <div>
         <SloganSlider></SloganSlider>
       </div>
-      <div className="flex justify-center w-full flex-col items-center">
+      <div className="flex justify-center w-full flex-col items-center border">
         <div className="text-4xl font-bold text-green-800 mt-15">
           Our top rated plants
         </div>
@@ -24,6 +29,16 @@ const HomeLayout = () => {
           >
             Show all
           </Link>
+        </div>
+      </div>
+      <div className="flex justify-center w-full flex-col items-center border p-4">
+        <h1 className="text-3xl font-bold text-green-800 mt-10">
+          Plant Care Tips
+        </h1>
+        <div className="my-10 grid sm:grid-cols-2 md:grid-cols-3 gap-10 lg:gap-20">
+          {tipsData.map((val) => (
+            <PlantTips key={val.id} val={val}></PlantTips>
+          ))}
         </div>
       </div>
     </div>

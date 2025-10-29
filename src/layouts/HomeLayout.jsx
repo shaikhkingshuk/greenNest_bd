@@ -3,6 +3,7 @@ import HalfData from "../components/halfData";
 import SloganSlider from "../components/SloganSlider";
 import { Link, useLoaderData } from "react-router";
 import PlantTips from "../components/PlantTips";
+import ExpertList from "../components/ExpertList";
 const plantData = fetch("/plantTips.json").then((res) => res.json());
 const HomeLayout = () => {
   const data = useLoaderData();
@@ -40,6 +41,9 @@ const HomeLayout = () => {
             <PlantTips key={val.id} val={val}></PlantTips>
           ))}
         </div>
+      </div>
+      <div>
+        <ExpertList></ExpertList>
       </div>
     </div>
   );

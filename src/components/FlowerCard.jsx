@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router";
 
 const FlowerCard = ({ val }) => {
   return (
@@ -48,9 +49,12 @@ const FlowerCard = ({ val }) => {
           </div>
 
           {/* View Details Button */}
-          <button className="btn btn-sm bg-black/80 hover:bg-black/90 text-white px-3 py-1 rounded-lg border-none hover:scale-105">
+          <Link
+            to={`/plantInfo/${val.plantId}`}
+            className="btn btn-sm bg-black/80 hover:bg-black/90 text-white px-3 py-1 rounded-lg border-none hover:scale-105"
+          >
             View Details
-          </button>
+          </Link>
         </div>
       </div>
     </div>

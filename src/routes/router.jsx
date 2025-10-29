@@ -5,6 +5,7 @@ import Register from "../pages/Register";
 import MyProfile from "../pages/MyProfile";
 import HomeLayout from "../layouts/HomeLayout";
 import Plants from "../pages/Plants";
+import PlantDetails from "../pages/PlantDetails";
 
 const router = createBrowserRouter([
   {
@@ -19,6 +20,11 @@ const router = createBrowserRouter([
       {
         path: "/plants",
         element: <Plants></Plants>,
+        loader: () => fetch("/data.json"),
+      },
+      {
+        path: "/plantInfo/:plantId",
+        element: <PlantDetails></PlantDetails>,
         loader: () => fetch("/data.json"),
       },
       {

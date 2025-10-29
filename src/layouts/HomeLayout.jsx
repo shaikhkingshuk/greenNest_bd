@@ -48,7 +48,7 @@ const HomeLayout = () => {
       <div>
         <ExpertList></ExpertList>
       </div>
-      <div className="border-t border-2 border-gray-500">
+      <div className="border-t-2 border-green-700 mb-10 px-4">
         <h2 className="text-2xl md:text-3xl font-bold text-green-800 mb-4 text-center my-5">
           ✨ Plant of the Week ✨
         </h2>

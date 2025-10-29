@@ -2,6 +2,7 @@ import React from "react";
 import Header from "../components/Header";
 import { Outlet } from "react-router";
 import { AuthContext } from "../context/AuthContext";
+import Footer from "../components/Footer";
 
 const HomePage = () => {
   return (
@@ -11,6 +12,9 @@ const HomePage = () => {
       </header>
 
       <Outlet></Outlet>
+      <footer>
+        <Footer></Footer>
+      </footer>
     </div>
   );
 };

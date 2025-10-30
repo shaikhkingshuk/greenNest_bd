@@ -3,13 +3,16 @@ import { toast } from "react-toastify";
 import { auth } from "../firebase/firebase.config";
 import {
   createUserWithEmailAndPassword,
-  sendEmailVerification,
+  // sendEmailVerification,
   updateProfile,
 } from "firebase/auth";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
+import { useNavigate } from "react-router";
 
 const Register = () => {
   const [show, setShow] = useState(false);
+  const navigate = useNavigate();
+
   const handleRegister = (e) => {
     e.preventDefault();
     const email = e.target.email.value;
@@ -25,14 +28,15 @@ const Register = () => {
       return;
     }
 
-    // const passRegEx =
-    //   /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
-    // if (!passRegEx.test(password)) {
-    //   toast.error(
-    //     "Password must be at least 8 characters long and include an uppercase letter, a lowercase letter, a number, and a special character."
-    //   );
-    //   return;
-    // }
+    const passRegEx = /^(?=.*[a-z])(?=.*[A-Z]).{6,}$/;
+
+    if (!passRegEx.test(password)) {
+      toast.error(
+        "Password must be at least 6 characters long and include both an uppercase and a lowercase letter."
+      );
+      return;
+    }
+
     createUserWithEmailAndPassword(auth, email, password)
       .then((result) => {
         updateProfile(result.user, {
@@ -41,19 +45,21 @@ const Register = () => {
         })
           .then(() => {
             toast.success("profile info added");
-            sendEmailVerification(result.user)
-              .then(() => toast.success("Email varification sent..."))
-              .catch((errors) => console.log(errors.code, errors.message));
+            // sendEmailVerification(result.user)
+            //   .then(() => toast.success("Email varification sent..."))
+            //   .catch((errors) => console.log(errors.code, errors.message));
+            // .......removed email varification following given instruction
+            navigate("/");
           })
-          .catch((val) => {
-            console.log(val.code, val.message);
+          .catch(() => {
+            // console.log(val.code, val.message);
           });
-        console.log(result);
+        // console.log(result);
         toast.success("Successfully signed-in...");
       })
       .catch((error) => {
         toast.success(error.message);
-        console.log(error.code, error.message);
+        // console.log(error.code, error.message);
       });
   };
   return (

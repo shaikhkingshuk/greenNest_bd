@@ -3,3 +3,7 @@
   themes: light --default, dark --prefersdark;
   themes: light --default;
 }
+
+a.active {
+  @apply bg-green-100 shadow-sm;
+}

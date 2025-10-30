@@ -25,7 +25,7 @@ const MyProfile = () => {
       : user.photoURL;
 
     // console.log(displayName, photoURL);
-    console.log("hello");
+    // console.log("hello");
     // console.log(auth.currentUser);
     updateProfile(auth.currentUser, {
       displayName,

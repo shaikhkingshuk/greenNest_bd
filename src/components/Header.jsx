@@ -1,5 +1,5 @@
 import React, { useContext } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, NavLink, useNavigate } from "react-router";
 import { FiAlignCenter } from "react-icons/fi";
 import { signOut } from "firebase/auth";
 import { auth } from "../firebase/firebase.config";
@@ -24,7 +24,7 @@ const Header = () => {
   };
 
   return (
-    <div className="navbar backdrop-blur-md bg-white/30  shadow-sm z-[9999]">
+    <div className="navbar backdrop-blur-md bg-white/30  shadow-sm z-10">
       <div className="navbar-start">
         <div className="dropdown">
           <div
@@ -53,30 +53,33 @@ const Header = () => {
             className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow font-semibold"
           >
             <li>
-              <Link to="/">Home</Link>
+              <NavLink to="/">Home</NavLink>
             </li>
             <li>
-              <Link to="/plants">Plants</Link>
+              <NavLink to="/plants">Plants</NavLink>
             </li>
             <li>
-              <Link to="/profile">My Profile</Link>
+              <NavLink to="/profile">My Profile</NavLink>
             </li>
           </ul>
         </div>
-        <a className="btn btn-ghost w-20 lg:w-35 text-xl font-black text-green-900">
+        <Link
+          to="/"
+          className="btn btn-ghost w-20 lg:w-35 text-xl font-black text-green-900"
+        >
           GreenNest
-        </a>
+        </Link>
       </div>
       <div className="navbar-center hidden lg:flex">
         <ul className="menu menu-horizontal px-1 font-semibold">
           <li>
-            <Link to="/">Home</Link>
+            <NavLink to="/">Home</NavLink>
           </li>
           <li>
-            <Link to="/plants">Plants</Link>
+            <NavLink to="/plants">Plants</NavLink>
           </li>
           <li>
-            <Link to="/profile">My Profile</Link>
+            <NavLink to="/profile">My Profile</NavLink>
           </li>
         </ul>
       </div>
@@ -95,7 +98,7 @@ const Header = () => {
               <div
                 tabIndex={0}
                 role="button"
-                className="btn m-1 bg-emerald-600 border-none"
+                className="btn m-1 bg-green-700 shadow-none border-none"
               >
                 <FiAlignCenter />
               </div>

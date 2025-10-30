@@ -12,7 +12,7 @@ const HomeLayout = () => {
   const data = useLoaderData();
 
   const tipsData = use(plantData);
-  console.log(tipsData);
+  // console.log(tipsData);
 
   return (
     <div>

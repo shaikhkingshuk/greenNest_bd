@@ -4,31 +4,33 @@ import {
   signInWithEmailAndPassword,
   signInWithPopup,
 } from "firebase/auth";
-import React, { /*useContext,*/ useRef, useState } from "react";
+import React, { useContext, useRef, useState } from "react";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { auth } from "../firebase/firebase.config";
 import { toast } from "react-toastify";
 import { AuthContext } from "../context/AuthContext";
 import { useLocation, useNavigate } from "react-router";
+import { FcGoogle } from "react-icons/fc";
 
 const Login = () => {
   // const [user, setUser] = useState(null);
-  // const { user, setUser } = useContext(AuthContext);
+  const { setUser } = useContext(AuthContext);
   const [show, setShow] = useState(false);
 
   const emailRef = useRef(null);
   const navigate = useNavigate();
 
   const location = useLocation();
-  console.log(location);
+  // console.log(location);
   const from = location.state || "/";
 
   const provider = new GoogleAuthProvider();
   const handleGoogleSignIn = (e) => {
     e.preventDefault();
     signInWithPopup(auth, provider)
-      .then(() => {
-        // setUser(res);
+      .then((res) => {
+        setUser(res.user);
+        console.log(res.user);
         toast.success("loggedin successfully");
         navigate(from);
       })
@@ -49,18 +51,19 @@ const Login = () => {
     const password = e.target.password.value;
     signInWithEmailAndPassword(auth, email, password)
       .then((res) => {
-        if (!res.user.emailVerified) {
-          toast.error("Your email is not varified for this account...");
-          return;
-        }
+        // if (!res.user.emailVerified) {
+        //   toast.error("Your email is not varified for this account...");
+        //   return;
+        // }...........removed
         // console.log(res.user.emailVerified);
         toast.success("Logged in successfully...");
-        // setUser(res.user);
+        setUser(res.user);
         // console.log(res.user);
+        navigate(from);
       })
       .catch((error) => {
         toast.error(error.code, error.message);
-        console.log(error.message);
+        // console.log(error.message);
       });
   };
   // console.log(user);
@@ -133,6 +136,7 @@ const Login = () => {
                 </fieldset>
               </form>
               <button onClick={handleGoogleSignIn} className="btn btn-white">
+                <FcGoogle className="text-xl" />
                 Google sign-in
               </button>
             </div>

@@ -36,35 +36,37 @@ const PlantDetails = () => {
             {result.plantName}
           </h1>
 
-          <p className="text-gray-700 text-base leading-relaxed">
+          <p className="text-gray-700 text-base md:text-lg leading-relaxed">
             {result.description}
           </p>
 
-          <div className="border-t pt-4 space-y-2 text-gray-800 text-lg">
+          <div className="border-t pt-4 space-y-2 text-gray-800 text-sm md:text-lg">
             <p>
-              <span className="font-bold">Category:</span> {result.category}
+              <span className="font-bold">Category: </span> {result.category}
             </p>
             <p>
-              <span className="font-bold">Care Level:</span>
+              <span className="font-bold">Care Level: </span>
               {result.careLevel}
             </p>
             <p>
-              <span className="font-bold">Price:</span>
+              <span className="font-bold">Price: </span>
               <span className="text-green-700 font-semibold">
-                ৳{result.price}
+                <span className="font-black text-sm md:text-base">৳ </span>
+                {result.price}
               </span>
             </p>
             <p>
-              <span className="font-bold">Rating:</span> ⭐ {result.rating}
+              <span className="font-bold">Rating: </span> ⭐ {result.rating}
             </p>
             <p>
-              <span className="font-bold">Stock:</span>
+              <span className="font-bold">Stock: </span>
               {result.availableStock > 0
                 ? `${result.availableStock} available`
                 : "Out of stock"}
             </p>
             <p>
-              <span className="font-bold">Provider:</span> {result.providerName}
+              <span className="font-bold">Provider: </span>
+              {result.providerName}
             </p>
           </div>
         </div>
